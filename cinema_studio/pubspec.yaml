@@ -1,0 +1,27 @@
+name: cinema_studio
+description: Cross-platform mobile and web cinema-grade video editor combining intuitive speed with multi-track precision and 3-way color grading.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.6.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^2.6.1
+  ffmpeg_kit_flutter_full_gpl: ^6.0.3
+  video_player: ^2.9.2
+  file_picker: ^8.1.4
+  path_provider: ^2.1.4
+  uuid: ^4.5.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  shaders:
+    - shaders/cinema_grade.frag

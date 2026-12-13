@@ -1,0 +1,10 @@
+{
+  "name": "Cinema Studio Editor",
+  "short_name": "Cinema Studio",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0D0D0F",
+  "theme_color": "#E50914",
+  "description": "Cross-platform cinema-grade video editing application.",
+  "orientation": "any"
+}
