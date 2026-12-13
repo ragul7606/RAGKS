@@ -1,0 +1,34 @@
+name: Windows desktop validation
+
+on:
+  push:
+    branches: [windows-desktop-conversion]
+    paths:
+      - 'cinema_studio/**'
+      - '.github/workflows/windows-desktop.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'cinema_studio/**'
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: cinema_studio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Generate Windows runner
+        run: flutter create --platforms=windows .
+      - name: Resolve packages
+        run: flutter pub get
+      - name: Analyze
+        run: flutter analyze
+      - name: Run tests
+        run: flutter test
+      - name: Build Windows release
+        run: flutter build windows --release
