@@ -11,7 +11,6 @@ $graphics.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
 $graphics.Clear([System.Drawing.Color]::FromArgb(13, 15, 20))
 $gold = [System.Drawing.Color]::FromArgb(218, 165, 62)
 $pen = New-Object System.Drawing.Pen($gold, 10)
-$graphics.DrawRoundedRectangle 2>$null
 $graphics.DrawRectangle($pen, 18, 18, 220, 220)
 $font = New-Object System.Drawing.Font('Arial', 150, [System.Drawing.FontStyle]::Bold, [System.Drawing.GraphicsUnit]::Pixel)
 $brush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::WhiteSmoke)
