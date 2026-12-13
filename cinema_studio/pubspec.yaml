@@ -1,5 +1,5 @@
 name: cinema_studio
-description: Cross-platform mobile and web cinema-grade video editor combining intuitive speed with multi-track precision and 3-way color grading.
+description: RAGKS Studio - desktop-ready cinema-grade video editor with multi-track editing and color grading.
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -15,6 +15,7 @@ dependencies:
   file_picker: ^8.1.4
   path_provider: ^2.1.4
   uuid: ^4.5.1
+  local_notifier: ^0.1.6
 
 dev_dependencies:
   flutter_test:
