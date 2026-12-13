@@ -27,6 +27,29 @@ class ExportExecutionResult {
 /// Runs FFmpegKit on supported mobile platforms and the installed FFmpeg
 /// executable on Windows. Windows builds must ship ffmpeg.exe beside the app
 /// or have FFmpeg available on PATH.
+/// Splits a command line into argv without invoking cmd.exe. Quoted paths and
+/// filter graphs stay in one argument; no shell expansion is performed.
+List<String> _splitCommandLine(String command) {
+  final args = <String>[];
+  final current = StringBuffer();
+  var quoted = false;
+  for (var i = 0; i < command.length; i++) {
+    final char = command[i];
+    if (char == '"') {
+      quoted = !quoted;
+    } else if (char.trim().isEmpty && !quoted) {
+      if (current.isNotEmpty) {
+        args.add(current.toString());
+        current.clear();
+      }
+    } else {
+      current.write(char);
+    }
+  }
+  if (current.isNotEmpty) args.add(current.toString());
+  return args;
+}
+
 Future<ExportExecutionResult> runPlatformFFmpegExport({
   required String ffmpegCommand,
   required double totalDurationSeconds,
@@ -67,8 +90,8 @@ Future<ExportExecutionResult> runPlatformFFmpegExport({
     onProgress(0.02, 'Starting Windows FFmpeg renderer...');
     try {
       final process = await Process.start(
-        'cmd.exe',
-        ['/d', '/s', '/c', 'ffmpeg $resolvedCmd'],
+        'ffmpeg',
+        _splitCommandLine(resolvedCmd),
         runInShell: false,
       );
       final totalMs = (totalDurationSeconds * 1000).clamp(1000, 3600000);
@@ -105,7 +128,7 @@ Future<ExportExecutionResult> runPlatformFFmpegExport({
         outputPath: outPath,
         executedCommand: 'ffmpeg $resolvedCmd',
         usedNativeFFmpeg: false,
-        message: 'FFmpeg was not found. Install FFmpeg or place ffmpeg.exe beside RAGKS Studio. ${error.message}',
+        message: 'FFmpeg was not found on PATH. Install FFmpeg and restart RAGKS Studio. ${error.message}',
       );
     }
   }
